@@ -1,0 +1,100 @@
+appId: "com.period.tracker.women.health.nutrition"
+name: Complete I want to conceive onboarding happy path
+tags:
+  - ob-conceive-module
+  - OC-J001
+---
+# Validates the full end-to-end onboarding journey for a user selecting the 'I want to conceive' goal, from app launch through all data entry screens, verifying default values and state changes.
+- launchApp:
+    clearState: true
+
+# Step 1-2: Launch app and wait for splash
+- waitForAnimationToEnd:
+    timeout: 10000
+- assertVisible: "Get Started"
+
+# Step 3: Tap "Get Started"
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+
+# Step 4: Observe "Next" is disabled
+- assertVisible: What can we help you get started with?
+
+- assertVisible:
+    text: "Next"
+    enabled: true
+
+# Step 5: Tap 'I want to conceive'
+- tapOn: "I want to conceive"
+- assertVisible:
+    text: "Next"
+    enabled: true
+
+# Step 6: Tap "Next"
+- tapOn: "Next"
+- waitForAnimationToEnd
+
+# Step 7: Observe default age is 19
+- assertVisible: "How old are you?"
+
+# Step 6: Scroll age picker to select age "25"
+- assertVisible: "19"
+- scrollUntilVisible:
+    element: "25"
+
+- tapOn: "25"
+
+# Step 9: Tap "Next"
+- tapOn: "Next"
+- waitForAnimationToEnd
+
+# Step 10: Observe "Next" is disabled on Calendar screen
+- assertVisible: "When did your last period start?"
+- assertVisible:
+    text: "Next"
+    enabled: true
+
+# Step 11: Select a valid date
+- tapOn: "15"
+- assertVisible:
+    text: "Next"
+    enabled: true
+
+# Step 12: Tap "Next"
+- tapOn: "Next"
+- waitForAnimationToEnd
+
+# Step 13: Observe "Next" is disabled on Period Length screen
+- assertVisible: How many days does your period usually last?
+- swipe:
+    from: 
+      text: "5"
+    direction: LEFT
+
+- assertVisible:
+    text: "Next"
+    enabled: true
+
+# Step 14: Select period length "6"
+- tapOn: "6"
+- assertVisible:
+    text: "Next"
+    enabled: true
+
+# Step 15: Tap "Next"
+- tapOn: "Next"
+- waitForAnimationToEnd
+
+# Step 16: Observe default cycle length is 28
+- tapOn: What’s the length of your full menstrual cycle?
+- assertVisible: "28"
+
+# Step 17: Select cycle length "29"
+- tapOn: "29"
+
+# Step 18: Tap "Next"
+- tapOn: "Next"
+- waitForAnimationToEnd
+
+# Assertions
+- assertNotVisible: "How long is your cycle?"

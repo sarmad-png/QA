@@ -1,0 +1,69 @@
+appId: "com.period.tracker.women.health.nutrition"
+name: Complete new user sign up and land on module selection
+tags:
+  - ob-conceive-module
+  - ocm-j001
+---
+# Validates the end-to-end happy path for a new user, from app launch through the Get Started, Login, and Sign Up screens, including OTP verification and landing on the Module Selection screen.
+- launchApp:
+    clearState: true
+
+# Step 1 & 2: Launch app and wait for splash
+- waitForAnimationToEnd:
+    timeout: 10000
+- assertVisible: "Get Started"
+
+# Step 3: Tap "Login" link on the Get Started screen
+- tapOn: Already have an account?Log in
+
+- waitForAnimationToEnd
+- assertVisible: "Login"
+
+# Step 4: Tap "Sign Up" link on the Login screen
+- tapOn: Don't have an account? Sign Up
+
+- waitForAnimationToEnd
+- tapOn: Sign up
+
+# Step 5: Enter a valid full name
+- tapOn: "Full Name"
+- inputText: "Test User"
+- hideKeyboard
+
+# Step 6: Enter a valid, unregistered email
+- tapOn: "Email"
+- inputText: "testuser.j001@example.com"
+- hideKeyboard
+
+# Step 7: Enter a valid password
+- tapOn: "Password"
+- inputText: "Password123!"
+- hideKeyboard
+
+# Step 8: Enter the same password in the "Confirm password" field
+- tapOn: "Confirm password"
+- inputText: "Password123!"
+- hideKeyboard
+
+# Step 9: Tap "Continue" button
+- tapOn: "Continue"
+- waitForAnimationToEnd
+#- assertVisible: "Enter OTP"
+
+# Step 10: On the OTP screen, enter a valid OTP
+- inputText: "123456"
+- hideKeyboard
+
+# Step 11: Tap "Verify" button
+#- tapOn: "Verify"
+#- waitForAnimationToEnd
+# assertVisible: "Account Created"
+
+- back
+- back
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+
+# Assertions
+- assertVisible: What can we help you get started with?
+

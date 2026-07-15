@@ -1,0 +1,188 @@
+appId: "com.period.tracker.women.health.nutrition"
+name: Complete onboarding for Periods and verify main navigation
+tags:
+  - periods-internal-dashboard
+  - pid-j001
+---
+# Description: Validates that a user can complete onboarding, select the Periods module, land on the internal dashboard, and successfully navigate between the main app sections using the navigation bar.
+# NOTE: This flow represents the full onboarding process. Subsequent tests will use a runFlow command to reference a pre-existing onboarding flow for brevity and maintainability.
+
+# Step 1: Launch the app
+- launchApp:
+    clearState: true
+
+# Step 2: Complete any introductory screens
+# - extendedWaitUntil:
+#    - assertVisible: "Get Started"
+#     timeout: 20000
+- tapOn: Get Started
+- assertVisible: What can we help you get started with?
+
+# Step 3: - assertVisible: What can we help you get started with?
+- tapOn: "Track periods"
+- assertVisible: Next
+
+- tapOn: "next"
+- assertVisible: How old are you?
+
+# Step 6: Scroll age picker to select age "25"
+- assertVisible: "18"
+- scrollUntilVisible:
+    element: "25"
+- assertVisible: Next
+- tapOn: Next
+- assertVisible: When did your last period start?
+- tapOn: "3"
+- assertVisible: Next
+- tapOn: Next
+- assertVisible: How many days does your period usually last?
+- swipe:
+    from:
+      text: "5"
+    direction: LEFT
+- tapOn: Next
+- assertVisible: What’s the length of your full menstrual cycle?
+- swipe:
+    from:
+      text: "28"
+    direction: RIGHT
+- tapOn: Next
+
+- assertVisible:
+    id: chat_icon_overlay
+
+- tapOn:
+    id: iv_close_symptoms
+
+- assertVisible:
+    id: indicationItem
+- assertVisible:
+    id: indicationItem
+- tapOn: Next
+- assertVisible:
+    id: indicationItem
+- tapOn: Next
+- assertVisible:
+    id: indicationItem
+- tapOn: Done
+- assertVisible:
+    id: ivAction
+- tapOn:
+    id: ivAction
+- tapOn:
+    id: ivBack
+
+- scrollUntilVisible:
+    element:
+      id: calendarRecyclerview
+    direction: UP
+    visibilityPercentage: 100
+
+- tapOn:
+    id: root
+    index: 3
+- tapOn: Today
+
+- tapOn: Edit Periods
+- tapOn:
+    id: ivBack
+- scrollUntilVisible:
+    element: Log your symptoms
+- tapOn:
+    id: ivAdd3
+- scrollUntilVisible:
+    element: Back Pain
+- tapOn:
+    id: ivSymptom
+    index: 17
+- tapOn:
+    id: ivSymptom
+    index: 14
+- tapOn: Apply
+
+- assertVisible:
+    id: symptomsRecyclerview
+- tapOn:
+    id: iv_close_chat
+- tapOn:
+    id: contentLayout
+- tapOn:
+    id: ivCross
+
+- scrollUntilVisible:
+    element:
+      id: mAnim
+
+- swipe:
+    from:
+      text: 1/5
+    direction: LEFT
+
+- tapOn:
+    id: viewPager
+- tapOn: Tell me more about this
+- tapOn: I agree
+- tapOn:
+    id: btnDismiss
+
+- tapOn:
+    id: second_nav_item
+
+- scrollUntilVisible:
+    element:
+      id: iconReadMore
+
+- tapOn:
+    id: bgReadMore
+- tapOn:
+    id: ivBack
+- swipe:
+    from:
+      id: cardSuggested
+      index: 1
+    direction: LEFT
+
+- tapOn:
+    id: mainRoot
+- tapOn:
+    id: ivBack
+- scrollUntilVisible:
+    element:
+      id: tvInsights
+- tapOn: See all
+- tapOn:
+    id: ivBack
+- tapOn:
+    text: See all
+    index: 1
+- tapOn: Periods
+- tapOn: Pregnancy
+- tapOn:
+    id: second_nav_item
+- scrollUntilVisible:
+    element:
+      id: btnComingSoonNutrition
+- tapOn: Mid-Cycle Tips
+- tapOn: Intimacy Boost
+
+- tapOn:
+    id: third_nav_item
+- tapOn: Ask any question
+- tapOn:
+    id: arrowIcon
+- tapOn: Ask anything
+
+- inputText: i am not feeling good today
+- tapOn:
+    id: sendBtn
+
+- tapOn:
+    id: ivBack
+- tapOn:
+    id: ivBack
+- tapOn:
+    id: ivNewChat
+- tapOn:
+    id: second_nav_item
+- tapOn:
+    id: first_nav_item

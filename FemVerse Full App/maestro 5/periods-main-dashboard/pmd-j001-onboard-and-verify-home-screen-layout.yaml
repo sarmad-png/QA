@@ -1,0 +1,208 @@
+appId: "com.period.tracker.women.health.nutrition"
+name: Onboard and Verify Home Screen Layout
+tags:
+  - Periods-Main-Dashboard
+  - PMD-J001
+---
+# Validates the first-time user onboarding flow and verifies the initial layout of the Home screen, including the header, bottom navigation, and the main Periods Details card.
+# Precondition: App is freshly installed.
+- launchApp:
+    clearState: true
+
+# Step 1: Launch the app (covered by launchApp) and complete onboarding
+- extendedWaitUntil:
+    visible: ".*Get Started.*"
+    timeout: 20000
+- tapOn: ".*Get Started.*"
+- waitForAnimationToEnd
+- assertVisible: What can we help you get started with?
+- tapOn: Track periods
+
+- tapOn: Next
+
+- waitForAnimationToEnd
+
+# Step 3: Wait for Home screen to load
+- extendedWaitUntil:
+    visible: "Home"
+    timeout: 30000
+
+  # Step 4: Scroll age picker to select age "25"
+- assertVisible: "18"
+- scrollUntilVisible:
+    element: "25"
+
+- tapOn: "25"
+- tapOn: Next
+
+- assertVisible: When did your last period start?
+- tapOn: "1"
+- tapOn: Next
+
+- assertVisible: How many days does your period usually last?
+- swipe:
+    from:
+      text: "5"
+    direction: LEFT
+- tapOn: Next
+
+- assertVisible: What’s the length of your full menstrual cycle?
+- swipe:
+    from:
+      text: "28"
+    direction: LEFT
+- tapOn: Next
+- assertVisible:
+    id: chat_icon_overlay
+- tapOn:
+    id: iv_close_symptoms
+
+- assertVisible:
+    id: indicationItem
+- tapOn: Next
+- tapOn: Next
+- tapOn: Done
+
+- assertVisible:
+    id: second_icon
+
+- assertVisible:
+    id: first_nav_item
+
+- tapOn:
+    id: first_icon
+
+- assertVisible:
+    id: first_icon
+
+- assertVisible:
+    id: mainContainer
+
+- assertVisible: "See Details"
+- assertVisible: "Log Symptoms"
+- assertVisible: "Edit Periods"
+
+- tapOn: See Details
+- assertVisible:
+    id: first_nav_item
+
+- tapOn:
+    id: first_icon
+
+- assertVisible: Log Symptoms
+- tapOn: Log Symptoms
+
+- assertVisible:
+    id: ivBack
+- tapOn:
+    id: ivBack
+
+- assertVisible:
+    id: first_nav_item
+
+- tapOn:
+    id: first_icon
+
+- assertVisible: Log Symptoms
+- tapOn: Edit Periods
+
+- assertVisible:
+    id: ivBack
+- tapOn:
+    id: ivBack
+
+- assertVisible:
+    id: first_nav_item
+
+- tapOn:
+    id: first_icon
+
+- assertVisible:
+    id: viewPager
+- swipe:
+    from:
+      text: 1/5
+    direction: LEFT
+
+- assertVisible:
+    id: mainRoot
+- tapOn: Steps
+- assertVisible:
+    id: design_bottom_sheet
+
+- tapOn: Save
+
+- assertVisible: Confirm Your Ovulation
+- tapOn:
+    id: ivAdd
+
+- assertVisible:
+    id: first_nav_item
+- tapOn:
+    id: first_icon
+
+- scrollUntilVisible:
+    element:
+      id: ivInsight
+
+- assertVisible: See all
+- tapOn: See all
+
+- tapOn: Periods
+- tapOn: Pregnancy
+
+- assertVisible:
+    id: first_nav_item
+- tapOn:
+    id: first_icon
+
+- scrollUntilVisible:
+    element:
+      id: ivInsight
+
+- assertVisible:
+    id: ivInsight
+
+- scrollUntilVisible:
+    element:
+      id: tvName
+    direction: UP
+    timeout: 4000
+    speed: 40
+    visibilityPercentage: 100
+
+- assertVisible: Log Symptoms
+- tapOn: Log Symptoms
+
+- scrollUntilVisible:
+    element: Back Pain
+- tapOn:
+    id: ivSymptom
+    index: 17
+- tapOn:
+    id: ivSymptom
+    index: 14
+- tapOn: Apply
+
+- tapOn:
+    id: iv_close_chat
+
+- assertVisible:
+    id: first_nav_item
+- tapOn:
+    id: first_icon
+
+- assertVisible:
+    id: tvAlertMsg
+- tapOn:
+    id: tvAlertMsg
+
+- assertVisible:
+    id: first_nav_item
+- tapOn:
+    id: first_icon
+
+- assertVisible:
+    id: progressProfile
+- tapOn:
+    id: progressProfile

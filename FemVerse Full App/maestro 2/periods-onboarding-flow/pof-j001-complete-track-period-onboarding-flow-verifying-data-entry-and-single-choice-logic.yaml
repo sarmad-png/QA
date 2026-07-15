@@ -1,0 +1,116 @@
+appId: "com.period.tracker.women.health.nutrition"
+name: Complete Track Period onboarding flow verifying data entry and single-choice logic
+tags:
+  - periods-onboarding-flow
+  - pof-j001
+---
+# Description: Validates the entire happy path for the 'Track Period' onboarding, including data entry and verifying that only a single choice can be selected on relevant screens, culminating in reaching the app's home screen.
+# Precondition: App is freshly installed. Device has internet connection.
+- launchApp:
+    clearState: true
+
+# Step 1 & 2: Launch the app and wait for Splash screen to complete
+- extendedWaitUntil:
+    visible: "Get Started"
+    timeout: 20000
+
+# Step 3: Tap "Get Started" button
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+
+# Step 4: Observe the "Next" button state (disabled)
+# - assertNotVisible:
+#     text: "Next"
+#     enabled: false
+# - assertNotVisible: Next
+
+
+# Step 5: Tap "Track Period" module card
+- tapOn: "Track periods"
+
+# Assert: "Next" button is now enabled
+- assertVisible:
+    text: "Next"
+    enabled: true
+
+# Step 6: Tap "Next" button
+- tapOn: "Next"
+- waitForAnimationToEnd
+
+# Step 7: Observe the selected value in the age picker (default 18)
+- assertVisible: "18"
+
+# Step 8: Select age "25" in the picker
+- scrollUntilVisible:
+    element: "25"
+
+- tapOn: "25"
+
+# Step 9: Tap "Next" button
+- tapOn: "Next"
+- waitForAnimationToEnd
+
+# Step 10: Observe the "Next/Continue" button state (disabled)
+- assertNotVisible:
+    text: "Next"
+    enabled: false
+
+# Step 11: Select a valid date in the calendar (e.g., 15th)
+- tapOn: "15"
+
+# Assert: "Continue" button is now enabled
+- assertVisible:
+    text: "Next"
+    enabled: true
+
+# Step 12: Select another valid date (e.g., 16th)
+- tapOn: "16"
+
+# Step 13: Tap "Next/Continue" button
+- tapOn: "Next"
+- waitForAnimationToEnd
+
+# Step 14: Observe the "Next" button state (disabled)
+- assertNotVisible:
+    text: "Next"
+    enabled: false
+
+# Step 15: Select period length "5"
+- tapOn: "5"
+
+- swipe:
+    from:
+      text: "5"
+    direction: LEFT
+- extendedWaitUntil:
+    visible: "8"
+   
+# Assert: "Next" button is now enabled
+- assertVisible:
+    text: "Next"
+    enabled: true
+
+# Step 16: Select period length "6"
+- tapOn: "6"
+
+# Step 17: Tap "Next" button
+- tapOn: "Next"
+- waitForAnimationToEnd
+
+# Step 18: Observe the "Next" button state and default value (28)
+- assertVisible: "28"
+- assertVisible:
+    text: "Next"
+    enabled: true
+
+
+
+# Step 21: Tap "Next" button
+- tapOn: "Next"
+- waitForAnimationToEnd
+
+# Step 22: Wait for personalized loading to complete and assert home screen is visible
+- extendedWaitUntil:
+    visible: "Home"
+    timeout: 30000
+- assertVisible: "Home"

@@ -1,0 +1,59 @@
+appId: "com.period.tracker.women.health.nutrition"
+name: Complete Pregnancy Onboarding Happy Path
+tags:
+  - pregnancy-onboarding-flow
+  - pof-j001
+---
+# Description: Validates the full end-to-end onboarding flow for a user selecting the 'Track Pregnancy' goal, from app launch through all selections to reaching the main app dashboard.
+# Precondition: App is freshly installed.
+- launchApp:
+    clearState: true
+
+# Step 1 & 2: Launch app and wait for splash
+- waitForAnimationToEnd:
+    timeout: 10000
+- assertVisible: "Get Started"
+
+# Step 3: Tap "Get Started" button
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+
+# Step 4: Select "Track Pregnancy" module
+- assertVisible: "Track Pregnancy"
+- tapOn: "Track Pregnancy"
+
+# Step 5: Tap "Next" button
+- tapOn: "Next"
+- waitForAnimationToEnd
+
+# Step 6: Scroll age picker to select age "25"
+- assertVisible: "18"
+- scrollUntilVisible:
+    element: "25"
+
+- tapOn: "25"
+
+# Step 7: Tap "Next" button
+- tapOn: "Next"
+- waitForAnimationToEnd
+
+# Step 8: Tap "First day of last cycle" method
+
+- tapOn: "First day of last cycle"
+- tapOn: "Next"
+# Step 9: Select a valid date from the calendar
+- assertVisible: "Select first day of your last cycle"
+    #index: 1 # Assumes title is also on screen
+- tapOn: "15"
+
+# Step 10: Tap "Next" or "Continue" button
+- tapOn: "Next"
+- waitForAnimationToEnd
+
+# Step 11: Wait for personalized loading to complete
+- extendedWaitUntil:
+    visible: "Today" # Element on the main dashboard
+    timeout: 30000
+
+# Assertions: Verify user is on the main app dashboard
+- assertVisible: "Today"
